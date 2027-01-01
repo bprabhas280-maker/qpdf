@@ -318,6 +318,7 @@ static std::map<unsigned long, unsigned char> unicode_to_mac_roman = {
     {0x2c6, 0xf6},  {0x303, 0xf7},  {0x304, 0xf8},  {0x306, 0xf9},  {0x307, 0xfa},  {0x30a, 0xfb},
     {0x327, 0xfc},  {0x30b, 0xfd},  {0x328, 0xfe},  {0x2c7, 0xff},
 };
+
 static std::map<unsigned long, unsigned char> unicode_to_pdf_doc = {
     {0x02d8, 0x18}, {0x02c7, 0x19}, {0x02c6, 0x1a}, {0x02d9, 0x1b}, {0x02dd, 0x1c}, {0x02db, 0x1d},
     {0x02da, 0x1e}, {0x02dc, 0x1f}, {0x2022, 0x80}, {0x2020, 0x81}, {0x2021, 0x82}, {0x2026, 0x83},
@@ -1675,7 +1676,7 @@ transcode_utf8(std::string const& utf8_val, std::string& result, encoding_e enco
     case e_pdfdoc:
         // We need to avoid having the result start with something that will be interpreted as
         // UTF-16 or UTF-8, meaning we can't end up with a string that starts with "fe ff",
-        // (UTF-16-BE) "ff fe" (UTF-16-LE, not officially part of the spec, but recognized by
+        // (UTF-16-BE) "ff fe" (UTF-16-LE, not officially part of the PDF spec, but recognized by
         // most readers including qpdf), or "ef bb bf" (UTF-8). It's more efficient to check the
         // input string to see if it will map to one of those sequences than to check the output
         // string since all cases start with the same starting character.
@@ -2085,7 +2086,7 @@ QUtil::get_max_memory_usage()
 {
 #if defined(HAVE_MALLOC_INFO) && defined(HAVE_OPEN_MEMSTREAM)
     static std::regex tag_re("<(/?\\w+)([^>]*?)>");
-    static std::regex attr_re("(\\w+)=\\"(.*?)\\"");
+    static std::regex attr_re("(\\w+)=\\\"(.*?)\\\"");
 
     char* buf;
     size_t size;
